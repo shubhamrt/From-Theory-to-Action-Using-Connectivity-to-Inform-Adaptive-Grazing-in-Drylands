@@ -4,7 +4,7 @@ Model code and analysis scripts for
 
 > Tiwari, S., Turnbull-Lloyd, L., & Wainwright, J. From Theory to Action: Using Connectivity to Inform Adaptive Grazing in Drylands. *Earth's Future*.
 
-The study uses a cellular grass–shrub ecohydrological model (modified from Stewart et al., 2014) to compare six grazing strategies over 1895–2022 in seven US Southwest climate divisions (mean annual rainfall ≤ 300 mm), at grazing intensities of 20–60%. Two of the strategies set grazing from the global efficiency (GE) of structural (SC) or functional (FC) connectivity networks of water and nitrogen.
+The study uses a cellular ecohydrological model of grass and shrub dynamics (modified from Stewart et al., 2014) to compare six grazing strategies over 1895–2022 in seven US Southwest climate divisions (mean annual rainfall ≤ 300 mm), at grazing intensities of 20–60%. Two of the strategies set grazing from the global efficiency (GE) of structural (SC) or functional (FC) connectivity networks of water and nitrogen.
 
 ## Contents
 
@@ -107,7 +107,7 @@ MATLAB (R2021a or later; tested with R2026a) with the Parallel Computing Toolbox
 ## Data and code availability
 
 Derived data: Zenodo, https://doi.org/10.5281/zenodo.17335619 (CC BY 4.0).
-Code: Zenodo, https://doi.org/10.5281/zenodo.16104933, and this repository (MIT License).
+Code: this repository (MIT License), archived at Zenodo with each release.
 
 ## References
 
