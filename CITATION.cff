@@ -1,6 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite the paper and this software."
-title: "From Theory to Action: Using Connectivity to Inform Adaptive Grazing in Drylands - model and analysis code"
+message: "If you use this code, please cite the paper and this software."
+title: "Model and analysis code for From Theory to Action: Using Connectivity to Inform Adaptive Grazing in Drylands"
+type: software
+version: 1.0.0
 authors:
   - family-names: Tiwari
     given-names: Shubham
@@ -10,13 +12,17 @@ authors:
     given-names: John
 license: MIT
 repository-code: "https://github.com/shubhamrt/From-Theory-to-Action-Using-Connectivity-to-Inform-Adaptive-Grazing-in-Drylands"
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.16104933
-    description: "Software (Zenodo)"
-  - type: doi
-    value: 10.5281/zenodo.17335619
-    description: "Derived data (Zenodo)"
+references:
+  - type: dataset
+    title: "Derived data for From Theory to Action: Using Connectivity to Inform Adaptive Grazing in Drylands"
+    doi: 10.5281/zenodo.17335619
+    authors:
+      - family-names: Tiwari
+        given-names: Shubham
+      - family-names: Turnbull-Lloyd
+        given-names: Laura
+      - family-names: Wainwright
+        given-names: John
 preferred-citation:
   type: article
   title: "From Theory to Action: Using Connectivity to Inform Adaptive Grazing in Drylands"
