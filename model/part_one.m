@@ -1,4 +1,4 @@
-function [fn_r_and_p,field_map,resavailwater,resavailwind,resavailcow]=part_one()
+function [fn_r_and_p,field_map,resavailwater,resavailwind,resavailcow,removegrassspatial]=part_one()
 %FUNCTION - PART ONE - CALC CHANGE IN RESOURCE DUE TO ACTION OF VECTORS
 %Called by MAIN
 %Calls to fn_smoosh_water, fn_smoosh_wind, fn_smoosh_cow
@@ -6,10 +6,10 @@ function [fn_r_and_p,field_map,resavailwater,resavailwind,resavailcow]=part_one(
 %Modifies field_species array to account for propagules, represented as new growth
 %--------------------------------------------------------------------------
 % variables from input file (global values that are not required by the function need not be defined)
-global fieldsize randp species QV remove_grass
+global fieldsize randp species QV 
 % calculated variables and arrays
-global field_species B_threshold top_resource 
-global field_map growth_rate meangrass grazing
+global field_species B_threshold top_resource
+global field_map growth_rate grazing
 % functions  
 global fn_r_and_p fn_smoosh_water fn_smoosh_wind fn_smoosh_cow 
 %------Define variables specific to subroutine-----------------------------
@@ -43,26 +43,62 @@ growth_check_1=0;growth_check_2=0;growth_check_3=0; %variables used to capture a
 species_check_1=sum(sum(field_species(:,:,1)))+sum(sum(growth_rate(:,:,1)))+sum(sum(field_species(:,:,2)))+sum(sum(growth_rate(:,:,2)));
 %--------grazing effects--------------------------------------------------- 
 % Example code for removal of grass - can be a constant value (as below) or remove in a pattern.  In either case, do it here!  
- 
- % if meangrass>10+grazing
+
+
+ %  if meangrass>31.1
  %     remove_grass= (grazing/meangrass);
- % elseif meangrass<10+grazing && meangrass>10
- %     remove_grass=1-(10/meangrass);
- % elseif meangrass<10
+ % else
  %     remove_grass=0;end
+% removegrassspatial(1:fieldsize,1:fieldsize)=0;
+% % for run=1:4
+% %  if mean(removegrassspatial(:)) > grazing
+% %         break; % If the condition was met in a previous run, break the loop
+% %     end
+
+sumgrass= squeeze(field_species(:,:,1))-5;
+sumgrass(sumgrass<0)=0;
+sumgrass= sum(sumgrass(:));
+
+if grazing==1
+
+ for col=1:fieldsize
+     for row=1:fieldsize
 
 
- if meangrass>31.1
-     remove_grass= (grazing/meangrass);
- else
-     remove_grass=0;end
+
+         if field_species(row,col,1)<5
+             removegrassgrid=0;else
+
+         if sumgrass<grazing*(fieldsize*fieldsize)
+             removegrassgrid=field_species(row,col,1)-5;
+          field_species(row,col,1)=5;else
+             removegrassgrid= (squeeze(field_species(row,col,1))-5)*grazing*(fieldsize*fieldsize)/sumgrass;
+         end
+         end
+
+         field_species(row,col,1)=field_species(row,col,1)-removegrassgrid;
+         removegrassspatial(row,col)= removegrassgrid;
+         end
+     end
+else
+
+ for col=1:fieldsize
+     for row=1:fieldsize
 
 
-for col=1:fieldsize
-    for row=1:fieldsize
-        field_species(row,col,1)=field_species(row,col,1)*(1-remove_grass);
-    end
+            if field_species(row,col,1)<5
+             removegrassspatial(row,col)=0;
+            else
+              removegrassspatial(row,col)= field_species(row,col,1)*(grazing);
+             field_species(row,col,1)=field_species(row,col,1)*(1-grazing);
+             
+     end
+
+     end
+ end
 end
+
+
 %end
 %-------STEP TWO RandP Smoosh by WATER------------------------------------
 [fn_smoosh_water,resavailwater]=part_one_water();     %Redistribution of resource and propagules by water
@@ -116,4 +152,5 @@ species_check_2=sum(sum(field_species(:,:,1)))+sum(sum(field_species(:,:,2)));
 species_check_3=species_check_1-species_check_2; %test that increase in biomass was conserved
 if ((species_check_3>upbound)||(species_check_3<downbound))
     error_in_part_one_growth_rate_conservation=species_check_3;
+end
 end

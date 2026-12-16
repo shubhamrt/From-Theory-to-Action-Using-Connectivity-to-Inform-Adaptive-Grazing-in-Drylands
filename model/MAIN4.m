@@ -1,4 +1,5 @@
 function data= MAIN4(rain,graz,w,palmer_input)
+% MAIN4: PDSI-indexed grazing (grazing reduced or suspended in drought years)
 global time fieldsize vectors randp species windir Growth_lim Bmax QV Maintenance Efficiency fail mortality
 global drought Reprod
 global field_species mid_resource Swater Swind Scow B_threshold deep_resource
@@ -144,7 +145,7 @@ for loop=1:length(raindata)    %time
 
     meangrass= mean(mean(squeeze(field_species(11:end-10,11:end-10,1))));
 
-    cwater=0.45*(1+((QV(1)-meanrain)/meanrain));
+    cwater=0.45*(1+max(-1,min(1,(QV(1)-meanrain)/meanrain)));   % f(x) bounded to [-1, 1] (Eq. S1)
     cwind=0.90-cwater;
     ccow=0.1;
  

@@ -1,4 +1,7 @@
-function data= MAIN5(rain, graz, w)
+function data= MAIN5(rain, graz, w, tol)
+% MAIN5: SC-informed grazing (structural connectivity GE: 4-yr trailing mean vs 16-yr baseline, band +-tol)
+% tol = half-width of the tolerance band (default 0.10, i.e. +-10%)
+if nargin < 4, tol = 0.10; end
 global time fieldsize vectors randp species windir Growth_lim Bmax QV Maintenance Efficiency fail mortality
 global drought Reprod
 global field_species mid_resource Swater Swind Scow B_threshold deep_resource
@@ -126,11 +129,11 @@ for loop=1:length(raindata)    %time
         grazing = graze(loop);
  end
 
- opengl software;
+ % opengl software;
 maxNumCompThreads(1);
 
     if loop > 30
-        [GE_SC_water, GE_SC_nitrogen] = GE_SC_network3(datainput);
+        [GE_SC_water, GE_SC_nitrogen] = GE_SC_network(datainput);
         GE_SC_water_timeseries(loop-30)    = GE_SC_water;
         GE_SC_nitrogen_timeseries(loop-30) = GE_SC_nitrogen;
     end
@@ -141,15 +144,15 @@ maxNumCompThreads(1);
         decision_early1 = mean(GE_SC_water_timeseries(end-3:end));
         decision_early2 = mean(GE_SC_nitrogen_timeseries(end-3:end));
 
-        if (decision_early1 > 0.9*decision_base1 && decision_early1 < 1.1*decision_base1) + (decision_early2 > 0.9*decision_base2 && decision_early2 < 1.1*decision_base2) == 2
+        if (decision_early1 > (1-tol)*decision_base1 && decision_early1 < (1+tol)*decision_base1) + (decision_early2 > (1-tol)*decision_base2 && decision_early2 < (1+tol)*decision_base2) == 2
             grazing = graze(loop);
         end
 
-        if (decision_early1 > 0.9*decision_base1 && decision_early1 < 1.1*decision_base1) + (decision_early2 > 0.9*decision_base2 && decision_early2 < 1.1*decision_base2) == 1
+        if (decision_early1 > (1-tol)*decision_base1 && decision_early1 < (1+tol)*decision_base1) + (decision_early2 > (1-tol)*decision_base2 && decision_early2 < (1+tol)*decision_base2) == 1
             grazing = graze(loop)/2;
         end
 
-        if (decision_early1 > 0.9*decision_base1 && decision_early1 < 1.1*decision_base1) + (decision_early2 > 0.9*decision_base2 && decision_early2 < 1.1*decision_base2) == 0
+        if (decision_early1 > (1-tol)*decision_base1 && decision_early1 < (1+tol)*decision_base1) + (decision_early2 > (1-tol)*decision_base2 && decision_early2 < (1+tol)*decision_base2) == 0
             grazing = 1;
         end
     end
@@ -164,7 +167,7 @@ maxNumCompThreads(1);
 
     meangrass= mean(mean(squeeze(field_species(11:end-10,11:end-10,1))));
 
-    cwater=0.45*(1+((QV(1)-meanrain)/meanrain));
+    cwater=0.45*(1+max(-1,min(1,(QV(1)-meanrain)/meanrain)));   % f(x) bounded to [-1, 1] (Eq. S1)
     cwind=0.90-cwater;
     ccow=0.1;
  

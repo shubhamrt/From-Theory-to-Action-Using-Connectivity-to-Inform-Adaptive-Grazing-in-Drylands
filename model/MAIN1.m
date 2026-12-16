@@ -1,4 +1,5 @@
 function data= MAIN1(rain,graz,w)
+% MAIN1: fixed grazing (same grazing intensity every year)
 global time fieldsize vectors randp species windir Growth_lim Bmax QV Maintenance Efficiency fail mortality
 global drought Reprod
 global field_species mid_resource Swater Swind Scow B_threshold deep_resource
@@ -143,7 +144,7 @@ for loop=1:length(raindata)    %time
 
 
 
-    cwater=0.45*(1+((QV(1)-meanrain)/meanrain));
+    cwater=0.45*(1+max(-1,min(1,(QV(1)-meanrain)/meanrain)));   % f(x) bounded to [-1, 1] (Eq. S1)
     cwind=0.90-cwater;
     ccow=0.1;
  

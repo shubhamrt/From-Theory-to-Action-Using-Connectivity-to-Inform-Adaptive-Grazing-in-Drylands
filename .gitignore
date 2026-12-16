@@ -1,0 +1,5 @@
+outputs/
+figures/out/
+data/*.csv
+data/*.mat
+data/README.md
