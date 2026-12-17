@@ -138,11 +138,15 @@ maxNumCompThreads(1);
         GE_FC_nitrogen_timeseries(loop-30) = GE_FC_nitrogen;
     end
 
+    % Decision for year t (= loop): GE is computed at the start of each year from the vegetation
+    % left at the end of the previous year. The 4-yr trailing mean uses the last 4 values (end of
+    % years t-4 to t-1); the 16-yr baseline covers year t and the 15 years before it, i.e. the mean
+    % of the last 15 values (end of years t-15 to t-1). Spin-up (loop 31 to 45) fills the first window.
     if loop > 45
-        decision_base1  = mean(GE_FC_water_timeseries(end-14:end));
-        decision_base2  = mean(GE_FC_nitrogen_timeseries(end-14:end));
-        decision_early1 = mean(GE_FC_water_timeseries(end-3:end));
-        decision_early2 = mean(GE_FC_nitrogen_timeseries(end-3:end));
+        decision_base1  = mean(GE_FC_water_timeseries(end-14:end));      % 16-yr baseline
+        decision_base2  = mean(GE_FC_nitrogen_timeseries(end-14:end));   % 16-yr baseline
+        decision_early1 = mean(GE_FC_water_timeseries(end-3:end));       % 4-yr trailing mean
+        decision_early2 = mean(GE_FC_nitrogen_timeseries(end-3:end));    % 4-yr trailing mean
 
         if (decision_early1 > (1-tol)*decision_base1 && decision_early1 < (1+tol)*decision_base1) + (decision_early2 > (1-tol)*decision_base2 && decision_early2 < (1+tol)*decision_base2) == 2
             grazing = graze(loop);
