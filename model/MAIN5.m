@@ -1,5 +1,5 @@
 function data= MAIN5(rain, graz, w, tol)
-% MAIN5: SC-informed grazing (structural connectivity GE: 4-yr trailing mean vs 16-yr baseline, band +-tol)
+% MAIN5: SC-informed grazing (structural connectivity GE: 4-yr trailing mean vs 15-yr baseline, band +-tol)
 % tol = half-width of the tolerance band (default 0.10, i.e. +-10%)
 if nargin < 4, tol = 0.10; end
 global time fieldsize vectors randp species windir Growth_lim Bmax QV Maintenance Efficiency fail mortality
@@ -140,11 +140,11 @@ maxNumCompThreads(1);
 
     % Decision for year t (= loop): GE is computed at the start of each year from the vegetation
     % left at the end of the previous year. The 4-yr trailing mean uses the last 4 values (end of
-    % years t-4 to t-1); the 16-yr baseline covers year t and the 15 years before it, i.e. the mean
-    % of the last 15 values (end of years t-15 to t-1). Spin-up (loop 31 to 45) fills the first window.
+    % years t-4 to t-1) and the 15-yr baseline the last 15 values (end of years t-15 to t-1).
+    % Spin-up (loop 31 to 45) fills the first window.
     if loop > 45
-        decision_base1  = mean(GE_SC_water_timeseries(end-14:end));      % 16-yr baseline
-        decision_base2  = mean(GE_SC_nitrogen_timeseries(end-14:end));   % 16-yr baseline
+        decision_base1  = mean(GE_SC_water_timeseries(end-14:end));      % 15-yr baseline
+        decision_base2  = mean(GE_SC_nitrogen_timeseries(end-14:end));   % 15-yr baseline
         decision_early1 = mean(GE_SC_water_timeseries(end-3:end));       % 4-yr trailing mean
         decision_early2 = mean(GE_SC_nitrogen_timeseries(end-3:end));    % 4-yr trailing mean
 
