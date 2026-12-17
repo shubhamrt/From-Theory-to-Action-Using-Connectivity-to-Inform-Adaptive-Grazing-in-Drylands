@@ -48,7 +48,7 @@ Model output `data1` (cell array; time × 120 × 120 cells; rows 47–174 are 18
 
 ### analysis/
 
-`export_derived_data.m` reads the model outputs and writes the remaining files in `data/` (1895–2022 means of every run, annual series and vegetation maps for the endmembers, Tables 4 and S2).
+`export_derived_data.m` reads the model outputs and writes the remaining files in `data/` (1895–2022 means of every run, annual series and vegetation maps for the endmembers, Tables 4 and S2). `indicator_error_check.m` gives the indicator error check in Section S3 from `data/network_metrics.csv`.
 
 ### figures/
 
@@ -67,7 +67,7 @@ Figures are written to `figures/out/`. Tables 4 and S2 are `data/table4_decision
 
 `data/climate/` holds the NOAA nClimDiv divisional precipitation (`climraindata.mat`) and Palmer Drought Severity Index (`Climate Division palmer_index.mat`) series (Vose et al., 2014).
 
-The derived data behind every figure and table (1895–2022 means of all runs, endmember annual series, network metrics, vegetation maps, Tables 4 and S2) are archived at Zenodo, https://doi.org/10.5281/zenodo.17335619, with a description of each file. Download them into `data/` to run the figure scripts.
+The derived data behind every figure and table (1895–2022 means of all runs, endmember annual series, network metrics, vegetation maps, Tables 4 and S2) are archived at Zenodo, https://doi.org/10.5281/zenodo.25303846, with a description of each file. Download them into `data/` to run the figure scripts.
 
 Climate divisions used (mean annual rainfall ≤ 300 mm; index `j` in file names):
 
@@ -106,7 +106,7 @@ MATLAB (R2021a or later; tested with R2026a) with the Parallel Computing Toolbox
 
 ## Data and code availability
 
-Derived data: Zenodo, https://doi.org/10.5281/zenodo.17335619 (CC BY 4.0).
+Derived data: Zenodo, https://doi.org/10.5281/zenodo.25303846 (CC BY 4.0).
 Code: this repository (MIT License), archived at Zenodo with each release.
 
 ## References
