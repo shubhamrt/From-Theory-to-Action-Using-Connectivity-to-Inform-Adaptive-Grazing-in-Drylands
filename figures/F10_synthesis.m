@@ -101,11 +101,11 @@ for cond = 1:4
     title(sprintf('%s %s', letters{cond}, cond_labels{cond}), ...
           'FontSize',12,'FontWeight','bold');
 
-    if mod(cond,2)==1, ylabel('Mean biomass (g m^{-2} yr^{-1})','FontSize',11); end
+    if mod(cond,2)==1, ylabel({'Biomass (g m^{-2})','Forage (g m^{-2} yr^{-1})'},'FontSize',11); end
     set(ax,'XTick',1:6,'XTickLabel',grazing_labels,'XTickLabelRotation',36);
     if cond<=2, set(ax,'XTickLabel',[]); end
 
-    % Stacked ×-fold labels (vs Fixed)
+    % Stacked ×-fold labels (vs Fixed); omitted where the Fixed Grazing mean is below 1
     xg = b(1).XEndPoints; yg = b(1).YData; g0 = yg(1);
     xs = b(2).XEndPoints; ys = b(2).YData; s0 = ys(1);
     xz = b(3).XEndPoints; yz = b(3).YData; z0 = yz(1);
@@ -116,35 +116,23 @@ for cond = 1:4
         base_y    = y_grp_top + 0.02*yRange;
         dy        = line_gap_factor * yRange;
 
-        if g0>0
+        if g0>=1   % ratios are not shown when the reference is below 1
             text(x_center, base_y + 2*dy, sprintf('%.1fx', yg(i)/g0), ...
                  'HorizontalAlignment','center','VerticalAlignment','bottom', ...
                  'Color',metric_cols(1,:),'FontWeight','bold','FontSize',9, ...
                  'Clipping','on','Parent',ax);
-        else
-            text(x_center, base_y + 2*dy, '—','HorizontalAlignment','center', ...
-                 'VerticalAlignment','bottom','Color',metric_cols(1,:), ...
-                 'FontWeight','bold','FontSize',9,'Parent',ax);
         end
-        if s0>0
+        if s0>=1   % ratios are not shown when the reference is below 1
             text(x_center, base_y + 1*dy, sprintf('%.1fx', ys(i)/s0), ...
                  'HorizontalAlignment','center','VerticalAlignment','bottom', ...
                  'Color',metric_cols(2,:),'FontWeight','bold','FontSize',9, ...
                  'Clipping','on','Parent',ax);
-        else
-            text(x_center, base_y + 1*dy, '—','HorizontalAlignment','center', ...
-                 'VerticalAlignment','bottom','Color',metric_cols(2,:), ...
-                 'FontWeight','bold','FontSize',9,'Parent',ax);
         end
-        if z0>0
+        if z0>=1   % ratios are not shown when the reference is below 1
             text(x_center, base_y + 0*dy, sprintf('%.1fx', yz(i)/z0), ...
                  'HorizontalAlignment','center','VerticalAlignment','bottom', ...
                  'Color',metric_cols(3,:),'FontWeight','bold','FontSize',9, ...
                  'Clipping','on','Parent',ax);
-        else
-            text(x_center, base_y + 0*dy, '—','HorizontalAlignment','center', ...
-                 'VerticalAlignment','bottom','Color',metric_cols(3,:), ...
-                 'FontWeight','bold','FontSize',9,'Parent',ax);
         end
     end
 
@@ -290,9 +278,9 @@ for p = 1:4
     % Labels & titles
     title(titles_short{p}, 'FontWeight','bold');
     if isGrass_flag(p)
-        xlabel('Mean grass biomass (g m^{-2} yr^{-1})');
+        xlabel('Mean grass biomass (g m^{-2})');
     else
-        xlabel('Mean shrub biomass (g m^{-2} yr^{-1})');
+        xlabel('Mean shrub biomass (g m^{-2})');
     end
     if isWet_flag(p)
         ylabel('Mean FC–Nitrogen GE');
