@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the paper and this software."
 title: "Model and analysis code for From Theory to Action: Using Connectivity to Inform Adaptive Grazing in Drylands"
 type: software
-version: 1.0.0
+version: 1.0.1
 authors:
   - family-names: Tiwari
     given-names: Shubham
@@ -15,7 +15,7 @@ repository-code: "https://github.com/shubhamrt/From-Theory-to-Action-Using-Conne
 references:
   - type: dataset
     title: "Derived data for From Theory to Action: Using Connectivity to Inform Adaptive Grazing in Drylands"
-    doi: 10.5281/zenodo.17335619
+    doi: 10.5281/zenodo.25303846
     authors:
       - family-names: Tiwari
         given-names: Shubham
