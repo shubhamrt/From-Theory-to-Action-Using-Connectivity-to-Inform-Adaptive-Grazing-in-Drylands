@@ -1,6 +1,6 @@
 %% indicator_error_check.m
 % Section S3: could an illustrative +-5% error in annual FC water GE move the 4-yr trailing mean
-% across the +-10% band around the 16-yr baseline? For each decision year t (1910 to 2022) the last
+% across the +-10% band around the 15-yr baseline? For each decision year t (1910 to 2022) the last
 % four annual values (end of years t-4 to t-1) are raised by 5% and the preceding 11 lowered by 5%,
 % and then the reverse. These two cases bound the ratio of the trailing mean to the baseline mean
 % (end of years t-15 to t-1). A window is counted when this interval spans a band boundary.
