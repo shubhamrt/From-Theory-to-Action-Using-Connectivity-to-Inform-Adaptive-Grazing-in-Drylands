@@ -17,6 +17,7 @@ for n = 1:2
                      'Betweenness Centrality (BC)', 'Weighted Length of Connected Pathways (WLOCOP)'};
     network_labels = {'SC Water','FC Water','SC Nitrogen','FC Nitrogen'};
     letters = 'abcd'; target_strats = [1 5 6];
+    Nn = 100*100; BCmax = (Nn-1)*(Nn-2);           % 10,000 nodes (central cells)
     colors = [0.1 0.1 0.1; 0.0 0.45 0.74; 0.85 0.33 0.10];
     years = 1895:2022;
     for m = 1:4
@@ -30,11 +31,8 @@ for n = 1:2
             for i = 1:3
                 s = target_strats(i);
                 y_dry = squeeze(metric(1,s,:,k)); y_wet = squeeze(metric(2,s,:,k));   % BC, LOCP: mean over nodes
-                if m == 3 || m == 4
-                    if m == 3 && k == 1, y_dry(y_dry >= 1e5) = 0; end
-                    if (m == 3 || m == 4) && k == 4
-                        y_dry(y_dry >= 1e6) = NaN; y_wet(y_wet >= 1e6) = NaN;
-                    end
+                if m == 3   % node BC cannot exceed (N-1)(N-2); a mean above this bound is left as a gap
+                    y_dry(y_dry > BCmax) = NaN; y_wet(y_wet > BCmax) = NaN;
                 end
                 plot(ax, years, y_dry, '--', 'Color',colors(i,:), 'LineWidth',1.2);
                 plot(ax, years, y_wet, '-',  'Color',colors(i,:), 'LineWidth',2.0);
@@ -53,7 +51,13 @@ for n = 1:2
             if k == 1 || k == 3, ylabel(ax, metric_names{m}); end
             xlim(ax,[1900 2022]); grid(ax,'on'); set(ax,'FontSize',9,'Box','on','TickDir','out');
             ylim padded;
-            if m == 4 && k == 2, ylim(ax,[0 2.5e7]); end
+            if m == 4 && k == 2   % FC water WLOCOP: common scale unless the values exceed it
+                ymx = max(metric(:,target_strats,years>=1900,k),[],'all');   % plotted years
+                ylim(ax,[0 max(2.5e7, 1.05*ymx)]);
+            end
+            if m == 3 && k == 4 && g == 60   % FC nitrogen BC spans several orders of magnitude at 60%
+                set(ax,'YScale','log'); ylim(ax,'auto');
+            end
         end
         lgd = legend(ax1, {'Fixed (Dry)','Fixed (Wet)','SC (Dry)','SC (Wet)','FC (Dry)','FC (Wet)'}, ...
             'Orientation','horizontal', 'NumColumns',6);
