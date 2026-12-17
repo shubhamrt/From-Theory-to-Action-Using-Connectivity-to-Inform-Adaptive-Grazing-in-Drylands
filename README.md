@@ -27,7 +27,7 @@ data/        climate inputs; place the derived data from Zenodo here
 | `MAIN5.m` | SC-informed | `data_rain_graze_SCconnect_i<i>_j<j>.mat` |
 | `MAIN6.m` | FC-informed | `data_rain_graze_FCconnect_i<i>_j<j>.mat` |
 
-`part_*.m` and `smoosh_resource.m` move water, nitrogen and propagules by water, wind and cattle and grow the vegetation; `random100.dat` is the initial grass field. `GE_SC_network.m` and `GE_FC_network.m` compute the water and nitrogen GE used by the SC and FC rules each year (4-yr trailing mean compared with the 16-yr baseline, which covers the decision year and the 15 years before it; grazing is normal when both GE values are within ±10% of the baseline, halved when one is, suspended when neither is). MAIN5 and MAIN6 take the half-width of this band as an optional fourth argument (`tol`, default 0.10).
+`part_*.m` and `smoosh_resource.m` move water, nitrogen and propagules by water, wind and cattle and grow the vegetation; `random100.dat` is the initial grass field. `GE_SC_network.m` and `GE_FC_network.m` compute the water and nitrogen GE used by the SC and FC rules each year (4-yr trailing mean compared with the 15-yr baseline; grazing is normal when both GE values are within ±10% of the baseline, halved when one is, suspended when neither is). MAIN5 and MAIN6 take the half-width of this band as an optional fourth argument (`tol`, default 0.10).
 
 `run_grazingstrategies_batches.m` runs all simulations (6 strategies × 9 grazing levels × 7 divisions, plus the tolerance-band runs for Table S2) on a parallel pool and saves each run to `outputs/pair_outputs/` (variable `data1`). Each run spins up for 45 years at the division's mean rainfall and then runs 1895–2022. A full set is ~60 GB.
 
